@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar-scroll",
+      "settings": {
+        "message": "🚚 Free shipping on orders over €50",
+        "icon": "🚚",
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "font_size": 14,
+        "speed": 40
+      }
+    },
+    "design_hero": {
+      "type": "design-your-own-hero",
+      "settings": {
+        "title": "Our Pads, Your iDeas.",
+        "subtitle": "Choisissez votre format et personnalisez.",
+        "background_color": "#1a1a1a",
+        "layout": "compact",
+        "cta_label": "Design Your Own"
+      },
+      "blocks": {
+        "lite": { "type": "size", "settings": { "name": "Lite", "dimensions": "260 x 210 mm", "dimensions_inches": "10.2\" x 8.3\"" }},
+        "precision": { "type": "size", "settings": { "name": "Precision", "dimensions": "450 x 400 mm", "dimensions_inches": "17.7\" x 15.8\"" }},
+        "guardian": { "type": "size", "settings": { "name": "Guardian", "dimensions": "800 x 300 mm", "dimensions_inches": "31.5\" x 11.8\"" }},
+        "colossus": { "type": "size", "settings": { "name": "Colossus", "dimensions": "900 x 400 mm", "dimensions_inches": "35.4\" x 15.7\"" }}
+      },
+      "block_order": ["lite", "precision", "guardian", "colossus"]
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "settings": {
+        "background_color": "#f5f5f5"
+      },
+      "blocks": {
+        "badge_1": { "type": "badge", "settings": { "icon": "⭐", "title": "Love at first glide", "text": "3000+ verified reviews. Trusted in over 60 countries." }},
+        "badge_2": { "type": "badge", "settings": { "icon": "🌱", "title": "Lean and Green", "text": "Our pads are made to order, so no waste ending up in landfill." }},
+        "badge_3": { "type": "badge", "settings": { "icon": "🌍", "title": "Do you ship to...", "text": "Probably! Made and dispatched from the UK. Low EU shipping rates." }},
+        "badge_4": { "type": "badge", "settings": { "icon": "🤝", "title": "Helpful Hands", "text": "Our team is there every step of the purchase." }}
+      },
+      "block_order": ["badge_1", "badge_2", "badge_3", "badge_4"]
+    }
+  },
+  "order": ["announcement_bar", "design_hero", "trust_badges"]
+}

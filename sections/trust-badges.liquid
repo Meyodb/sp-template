@@ -1,0 +1,118 @@
+{% comment %}
+  Section: 4 avantages / preuve sociale (style iD Gaming - Love at first glide, etc.)
+{% endcomment %}
+
+<div class="trust-badges" style="background-color: {{ section.settings.background_color }};">
+  <div class="page-width">
+    <div class="trust-badges__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'badge' %}
+          <div class="trust-badges__item" {{ block.shopify_attributes }}>
+            {% if block.settings.icon != blank %}
+              <span class="trust-badges__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+            {% endif %}
+            <h3 class="trust-badges__title">{{ block.settings.title }}</h3>
+            <p class="trust-badges__text">{{ block.settings.text }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .trust-badges {
+    padding: 3rem 0;
+  }
+  .trust-badges__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .trust-badges__item {
+    padding: 0 1rem;
+  }
+  .trust-badges__icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .trust-badges__title {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .trust-badges__text {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .page-width { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+</style>
+
+{% schema %}
+{
+  "name": "Avantages / Trust badges",
+  "tag": "section",
+  "class": "section-trust-badges",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Couleur de fond",
+      "default": "#f5f5f5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Avantage",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icône (emoji)", "default": "⭐" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Love at first glide" },
+        { "type": "textarea", "id": "text", "label": "Texte", "default": "3000+ verified reviews. Trusted in over 60 countries." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avantages / Trust badges",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "⭐",
+            "title": "Love at first glide",
+            "text": "3000+ verified reviews. Trusted in over 60 countries."
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "🌱",
+            "title": "Lean and Green",
+            "text": "Our pads are made to order, so no waste ending up in landfill."
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "🌍",
+            "title": "Do you ship to...",
+            "text": "Probably! Made and dispatched from the UK. Low EU shipping rates."
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "🤝",
+            "title": "Helpful Hands",
+            "text": "Our team is there every step of the purchase. Upload issues or after-care, it's smooth sailing."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

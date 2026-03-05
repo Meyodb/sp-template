@@ -1,0 +1,161 @@
+{% comment %}
+  Section: Hero "Design Your Own" avec tailles (style iD Gaming)
+  Titre + grille de formats (Lite, Precision, Guardian, etc.)
+{% endcomment %}
+
+<div class="design-your-own design-your-own--{{ section.settings.layout }}" style="background-color: {{ section.settings.background_color }};">
+  <div class="page-width">
+    {% if section.settings.title != blank %}
+      <h2 class="design-your-own__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+      <p class="design-your-own__subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    <div class="design-your-own__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'size' %}
+          <a href="{{ block.settings.link }}" class="design-your-own__card" {{ block.shopify_attributes }}>
+            <span class="design-your-own__card-name">{{ block.settings.name }}</span>
+            <span class="design-your-own__card-size">{{ block.settings.dimensions }}</span>
+            <span class="design-your-own__card-inches">{{ block.settings.dimensions_inches }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+      <div class="design-your-own__cta">
+        <a href="{{ section.settings.cta_link }}" class="button button--primary">
+          {{ section.settings.cta_label }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .design-your-own {
+    padding: 3rem 0;
+  }
+  .design-your-own__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .design-your-own__subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+  .design-your-own__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto 2rem;
+  }
+  .design-your-own__card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .design-your-own__card:hover {
+    border-color: currentColor;
+    transform: translateY(-2px);
+  }
+  .design-your-own__card-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .design-your-own__card-size,
+  .design-your-own__card-inches {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 0.25rem;
+  }
+  .design-your-own__cta {
+    text-align: center;
+  }
+  .page-width { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+</style>
+
+{% schema %}
+{
+  "name": "Design Your Own - Hero",
+  "tag": "section",
+  "class": "section-design-your-own",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Our Pads, Your iDeas."
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Choisissez votre format et personnalisez."
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Couleur de fond",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Disposition",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "wide", "label": "Large" }
+      ],
+      "default": "compact"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton",
+      "default": "Design Your Own"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Lien du bouton"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "size",
+      "name": "Format / Taille",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nom", "default": "Lite" },
+        { "type": "text", "id": "dimensions", "label": "Dimensions (mm)", "default": "260 x 210 mm" },
+        { "type": "text", "id": "dimensions_inches", "label": "Dimensions (pouces)", "default": "10.2\" x 8.3\"" },
+        { "type": "url", "id": "link", "label": "Lien" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Design Your Own - Hero",
+      "blocks": [
+        { "type": "size", "settings": { "name": "Lite", "dimensions": "260 x 210 mm", "dimensions_inches": "10.2\" x 8.3\"" }},
+        { "type": "size", "settings": { "name": "Precision", "dimensions": "450 x 400 mm", "dimensions_inches": "17.7\" x 15.8\"" }},
+        { "type": "size", "settings": { "name": "Guardian", "dimensions": "800 x 300 mm", "dimensions_inches": "31.5\" x 11.8\"" }},
+        { "type": "size", "settings": { "name": "Colossus", "dimensions": "900 x 400 mm", "dimensions_inches": "35.4\" x 15.7\"" }},
+        { "type": "size", "settings": { "name": "Mammoth", "dimensions": "1000 x 600 mm", "dimensions_inches": "39.3\" x 23.6\"" }},
+        { "type": "size", "settings": { "name": "Goliath", "dimensions": "1200 x 600 mm", "dimensions_inches": "47.2\" x 23.6\"" }},
+        { "type": "size", "settings": { "name": "Raid Boss", "dimensions": "1600 x 600 mm", "dimensions_inches": "63.0\" x 23.6\"" }}
+      ]
+    }
+  ]
+}
+{% endschema %}

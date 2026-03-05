@@ -1,0 +1,106 @@
+{% comment %}
+  Section: Bandeau d'annonce défilant (style iD Gaming - Free shipping)
+  À ajouter en haut de la page d'accueil.
+{% endcomment %}
+
+<style>
+  .announcement-bar-scroll {
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+    padding: 10px 0;
+    overflow: hidden;
+    font-size: {{ section.settings.font_size }}px;
+    font-weight: 500;
+  }
+  .announcement-bar-scroll__inner {
+    display: flex;
+    width: max-content;
+    animation: scroll {{ section.settings.speed }}s linear infinite;
+  }
+  .announcement-bar-scroll__inner:hover {
+    animation-play-state: paused;
+  }
+  .announcement-bar-scroll__item {
+    padding: 0 2rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+
+<div class="announcement-bar-scroll">
+  <div class="announcement-bar-scroll__inner">
+    {% for i in (1..10) %}
+      <span class="announcement-bar-scroll__item">
+        {% if section.settings.icon != blank %}
+          <span aria-hidden="true">{{ section.settings.icon }}</span>
+        {% endif %}
+        {{ section.settings.message }}
+      </span>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Bandeau défilant",
+  "tag": "section",
+  "class": "section-announcement-scroll",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "🚚 Free shipping on orders over €50"
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icône (emoji ou caractère)",
+      "default": "🚚"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Couleur de fond",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Couleur du texte",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Taille du texte",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "s",
+      "label": "Vitesse du défilement",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau défilant"
+    }
+  ]
+}
+{% endschema %}
